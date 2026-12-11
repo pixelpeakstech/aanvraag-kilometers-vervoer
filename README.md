@@ -8,7 +8,8 @@ Een eenvoudige scrollstory-website. Geen build-stap nodig: open `index.html` in 
 |---|---|
 | `index.html` | Alle content, opgedeeld in secties (scroll-momenten) |
 | `css/style.css` | Stijl. Bovenaan staan variabelen voor kleuren, fonts en ruimtes |
-| `js/main.js` | Inschuif-animatie en voortgangsbalk |
+| `js/data.js` | De inhoud van de reiskaart: plaatsen, tijden, teksten, busje en energie |
+| `js/main.js` | Bouwt de kaart op en regelt de scroll-animaties |
 
 ## Content aanpassen
 
@@ -16,6 +17,15 @@ Een eenvoudige scrollstory-website. Geen build-stap nodig: open `index.html` in 
 - Elke `<section class="scene">` is één scroll-moment met één boodschap.
 - Sectie toevoegen of verwijderen: kopieer of verwijder een hele `<section>`.
 - Class `reveal` laat een element inschuiven. Haal hem weg als dat niet moet.
+
+## De reiskaart aanpassen (sectie 02)
+
+Alles staat in `js/data.js`:
+
+- `stops`: de plaatsen en hun positie op de kaart.
+- `legs`: de stappen (lopen, trein, wachten) met minuten en teksten.
+- `taxi`: de tijd van het busje. Staat nu op een **schatting** (`estimate: true`), pas dit aan.
+- `energy`: percentages zijn **voorbeeldwaarden**. Vul ze samen met familie en zorg in.
 
 ## Stijl aanpassen
 

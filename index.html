@@ -4,9 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aanvraag kilometers vervoer</title>
-  <meta name="claude:search" content="Een scrollstory-website in het Nederlands met plaatshouder-tekst. De pagina vertelt in acht korte scroll-momenten een verhaal van probleem naar voorstel, met een routevisual, kaarten, een citaat en feiten. Rustige, lichte stijl met een groene accentkleur en een voortgangsbalk bovenin. Ook te omschrijven als een landingspagina of scrollytelling-template.">
+  <meta name="claude:search" content="Een scrollstory-website in het Nederlands met plaatshouder-tekst. De pagina vertelt in acht korte scroll-momenten een verhaal van probleem naar voorstel, met een scroll-gestuurde routekaart (stip, route, tijd en energie), een vergelijking, kaarten, een citaat en feiten. Rustige, lichte stijl met een groene accentkleur en een voortgangsbalk bovenin. Ook te omschrijven als een landingspagina of scrollytelling-template.">
   <meta name="description" content="[Korte omschrijving voor Google en deelkaarten]">
   <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
@@ -42,35 +43,38 @@
     </div>
   </section>
 
-  <!-- 3. DE REIS: visuele route, stap voor stap -->
-  <section class="scene scene--alt" id="reis">
-    <div class="wrap wrap--narrow">
-      <p class="eyebrow reveal">02 · De reis</p>
-      <h2 class="reveal">[Kop: bv. Van A naar B, stap voor stap]</h2>
+  <!-- 3. DE REIS: scroll-gestuurde kaart. Route, tijden en energie komen uit js/data.js -->
+  <section class="journey" id="reis">
+    <div class="journey__sticky">
+      <div class="journey__head">
+        <p class="eyebrow">02 · De reis</p>
+        <h2>[Kop: bv. Van Baltic State naar zijn vrouw]</h2>
+      </div>
+      <div class="journey__stage">
+        <svg class="map" id="map" viewBox="0 0 600 560" role="img"
+             aria-label="Schematische kaart van de reis met het openbaar vervoer"></svg>
+        <aside class="panel" id="panel">
+          <div class="clock"><span id="clock">0</span><small id="clockUnit">min</small>
+            <span class="tag" id="estimateTag" hidden>schatting</span></div>
+          <div class="energy">
+            <span class="energy__label">Energie <em>(indicatief)</em></span>
+            <div class="bar"><i class="bar__fill bar__fill--energy" id="energyFill"></i></div>
+          </div>
+          <h3 id="legTitle"></h3>
+          <p id="legText"></p>
+        </aside>
+      </div>
+      <p class="map-note">Schematisch, niet op schaal.</p>
+    </div>
+  </section>
 
-      <ol class="route">
-        <li class="route__stop reveal">
-          <span class="route__dot"></span>
-          <div>
-            <h3>[Start, bv. Zorginstelling Delfzijl]</h3>
-            <p>[Wat gebeurt hier? Hoe lang duurt het?]</p>
-          </div>
-        </li>
-        <li class="route__stop reveal">
-          <span class="route__dot"></span>
-          <div>
-            <h3>[Tussenstap, bv. Overstap Sauwerd]</h3>
-            <p>[Wat betekent deze stap in de praktijk?]</p>
-          </div>
-        </li>
-        <li class="route__stop reveal">
-          <span class="route__dot"></span>
-          <div>
-            <h3>[Aankomst, bv. Uithuizen]</h3>
-            <p>[Totale reistijd, aantal prikkels, begeleiding nodig?]</p>
-          </div>
-        </li>
-      </ol>
+  <!-- 3b. VERGELIJKING: tijd en energie, openbaar vervoer tegenover het busje -->
+  <section class="scene scene--alt" id="vergelijk">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">Tijd en energie</p>
+      <h2 class="reveal">[Kop: bv. Dezelfde reis, twee manieren]</h2>
+      <div class="compare reveal" id="compare"></div>
+      <p class="note reveal" id="energyNote"></p>
     </div>
   </section>
 

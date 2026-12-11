@@ -12,6 +12,10 @@
   --text-on-dark: #f5f2ec;
   --accent: #2f6f6a;      /* knoppen, lijn, voortgangsbalk */
   --accent-soft: #d8e8e5;
+  --walk: #c9822b;        /* lopen/rolstoel op de kaart */
+  --taxi: #5b6472;        /* busje op de kaart */
+  --map-bg: #eef2ee;      /* achtergrond van de kaart */
+  --map-line: #cfd8d2;    /* ongevulde route */
 
   /* Lettertypen (vervang door Google Fonts of eigen font in <head> als je wilt) */
   --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
@@ -94,29 +98,6 @@ a { color: var(--accent); }
   font-size: 0.95rem;
 }
 
-/* ---------- Route (sectie 'De reis') ---------- */
-.route {
-  list-style: none;
-  margin: 2.5rem 0 0;
-  padding: 0 0 0 2rem;
-  border-left: 3px solid var(--accent-soft);
-}
-.route__stop {
-  position: relative;
-  padding-bottom: 3rem;
-}
-.route__stop:last-child { padding-bottom: 0; }
-.route__dot {
-  position: absolute;
-  left: calc(-2rem - 10px);
-  top: 0.45rem;
-  width: 17px;
-  height: 17px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 0 6px var(--bg-alt);
-}
-
 /* ---------- Kaarten en feiten ---------- */
 .cards { display: grid; gap: 1.2rem; margin-top: 2rem; }
 .card {
@@ -186,4 +167,108 @@ blockquote cite {
 @media (min-width: 800px) {
   .cards { grid-template-columns: repeat(3, 1fr); }
   .wrap--narrow .cards { margin-left: -4rem; margin-right: -4rem; }
+}
+
+
+/* ==========================================================
+   DE REIS: scroll-gestuurde kaart (sticky)
+   ========================================================== */
+.journey { height: 600vh; background: var(--bg-alt); }
+.journey__sticky {
+  position: sticky; top: 0;
+  height: 100vh; height: 100svh;
+  display: flex; flex-direction: column;
+  padding: 1.5rem 1.5rem 1rem;
+  max-width: var(--max-width); margin: 0 auto;
+}
+.journey__head h2 { font-size: clamp(1.5rem, 3.4vw, 2.4rem); margin-bottom: 0.5rem; }
+.journey__head .eyebrow { margin-bottom: 0.4rem; }
+.journey__stage {
+  flex: 1; min-height: 0;
+  display: grid; gap: 1.2rem;
+  grid-template-rows: minmax(0, 1.25fr) auto;
+}
+.map { width: 100%; height: 100%; min-height: 0; display: block; }
+.map-note { margin: 0.4rem 0 0; font-size: 0.8rem; color: var(--text-muted); text-align: center; }
+
+.map__bg { fill: var(--map-bg); }
+.leg-base { fill: none; stroke: var(--map-line); stroke-width: 7; stroke-linecap: round; }
+.leg-fill { fill: none; stroke-width: 7; stroke-linecap: round; }
+.leg-fill--train { stroke: var(--accent); }
+.leg-fill--walk  { stroke: var(--walk); }
+.tick { fill: var(--bg); stroke: var(--accent); stroke-width: 2; }
+
+.taxi-line { fill: none; stroke: var(--taxi); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; }
+.taxi-label { font: 600 19px var(--font-body); fill: var(--taxi); opacity: 0; transition: opacity 0.4s; }
+.taxi-label.is-on { opacity: 1; }
+
+.stop__dot { fill: var(--bg); stroke: var(--text-muted); stroke-width: 3; transition: fill 0.3s, stroke 0.3s; }
+.stop__name { font: 600 20px var(--font-body); fill: var(--text-muted); transition: fill 0.3s; }
+.stop.is-on .stop__dot { fill: var(--text); stroke: var(--text); }
+.stop.is-on .stop__name { fill: var(--text); }
+
+.leg-time { font: 600 17px var(--font-body); fill: var(--text-muted); opacity: 0; transition: opacity 0.4s; }
+.leg-time.is-on { opacity: 1; }
+
+.wait-ring { fill: none; stroke: var(--walk); stroke-width: 3; opacity: 0; }
+.wait-ring.is-on { opacity: 1; animation: pulse 1.6s ease-out infinite; transform-origin: center; transform-box: fill-box; }
+@keyframes pulse { 0% { transform: scale(0.6); opacity: 0.9; } 100% { transform: scale(1.5); opacity: 0; } }
+
+.dot { fill: #fff; stroke: var(--text); stroke-width: 4; }
+.dot__halo { fill: var(--accent); opacity: 0.2; }
+.map--taxi .leg-fill, .map--taxi .leg-time { opacity: 0.35; }
+
+/* Paneel naast of onder de kaart */
+.panel {
+  background: #fff; border-radius: var(--radius);
+  padding: 1rem 1.2rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.05);
+}
+.panel h3 { margin: 0.6rem 0 0.2rem; font-size: 1.1rem; }
+.panel p { margin: 0; font-size: 0.95rem; color: var(--text-muted); line-height: 1.5; }
+.clock { display: flex; align-items: baseline; gap: 0.4rem; font-family: var(--font-heading); }
+.clock span:first-child { font-size: clamp(2rem, 6vw, 3rem); line-height: 1; color: var(--accent); }
+.clock small { font-size: 1rem; color: var(--text-muted); }
+
+.tag {
+  display: inline-block; font: 600 0.7rem var(--font-body); letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.15rem 0.5rem; border-radius: 999px; background: #f6e7cf; color: #8a5a14; margin-left: 0.4rem;
+}
+.tag[hidden] { display: none; }
+
+/* Balken (tijd en energie) */
+.bar { height: 12px; background: var(--map-line); border-radius: 999px; overflow: hidden; }
+.bar__fill { display: block; height: 100%; width: 0; border-radius: 999px; background: var(--accent); transition: width 0.3s ease; }
+.bar__fill.is-low { background: var(--walk); }
+.energy { margin-top: 0.7rem; display: grid; gap: 0.3rem; }
+.energy__label { font-size: 0.8rem; color: var(--text-muted); }
+.energy__label em, .cmp__label em { font-style: normal; opacity: 0.7; }
+
+/* Vergelijking onder de kaart */
+.compare { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.cmp { background: #fff; border-radius: var(--radius); padding: 1.2rem 1.4rem; box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 8px 24px rgba(0,0,0,0.04); }
+.cmp__head { display: flex; align-items: center; margin-bottom: 0.8rem; }
+.cmp__head h3 { margin: 0; }
+.cmp__line { display: grid; gap: 0.3rem; margin-top: 0.8rem; }
+.cmp__label { font-size: 0.85rem; color: var(--text-muted); }
+.cmp .bar { height: 14px; }
+.cmp .bar__fill { transition: width 1.2s ease; }
+.cmp .bar__fill--ov { background: var(--walk); }
+.cmp .bar__fill--taxi { background: var(--taxi); }
+.compare.is-visible .bar__fill { width: var(--w); }
+.note { font-size: 0.85rem; color: var(--text-muted); margin-top: 1.2rem; }
+
+/* Grote schermen: kaart links, paneel rechts */
+@media (min-width: 800px) {
+  .journey__stage { grid-template-rows: none; grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr); align-items: center; }
+  .panel { padding: 1.4rem; }
+  .panel h3 { font-size: 1.3rem; }
+  .panel p { font-size: 1.05rem; }
+}
+
+/* Kleine schermen: grotere tekst op de kaart, want de kaart wordt kleiner getoond */
+@media (max-width: 799px) {
+  .stop__name { font-size: 25px; }
+  .leg-time { font-size: 21px; }
+  .taxi-label { font-size: 23px; }
 }
