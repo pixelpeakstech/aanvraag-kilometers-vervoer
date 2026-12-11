@@ -1,0 +1,189 @@
+/* ==========================================================
+   STIJL: pas hier bovenaan kleuren, lettertypen en ruimtes aan.
+   Alles hieronder gebruikt deze variabelen.
+   ========================================================== */
+:root {
+  /* Kleuren */
+  --bg: #fbf9f5;          /* standaard achtergrond */
+  --bg-alt: #f1ede5;      /* afwisselende sectie */
+  --bg-dark: #1d2430;     /* donkere sectie */
+  --text: #1d2430;
+  --text-muted: #5b6472;
+  --text-on-dark: #f5f2ec;
+  --accent: #2f6f6a;      /* knoppen, lijn, voortgangsbalk */
+  --accent-soft: #d8e8e5;
+
+  /* Lettertypen (vervang door Google Fonts of eigen font in <head> als je wilt) */
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-heading: Georgia, "Times New Roman", serif;
+
+  /* Maten */
+  --max-width: 1000px;
+  --max-width-narrow: 680px;
+  --section-space: clamp(5rem, 14vh, 10rem);
+  --radius: 14px;
+
+  /* Animatie */
+  --reveal-distance: 28px;
+  --reveal-duration: 0.8s;
+}
+
+/* ---------- Basis ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: clamp(1.05rem, 1.1vw + 0.8rem, 1.25rem);
+  line-height: 1.65;
+  color: var(--text);
+  background: var(--bg);
+}
+h1, h2, h3 { font-family: var(--font-heading); line-height: 1.15; margin: 0 0 1rem; }
+h1 { font-size: clamp(2.4rem, 6vw, 4.6rem); }
+h2 { font-size: clamp(1.9rem, 4vw, 3rem); }
+h3 { font-size: 1.25rem; }
+p { margin: 0 0 1.2rem; }
+a { color: var(--accent); }
+
+/* ---------- Layout ---------- */
+.scene {
+  padding: var(--section-space) 1.5rem;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+}
+.wrap { width: 100%; max-width: var(--max-width); margin: 0 auto; }
+.wrap--narrow { max-width: var(--max-width-narrow); }
+
+.scene--alt  { background: var(--bg-alt); }
+.scene--dark { background: var(--bg-dark); color: var(--text-on-dark); }
+.scene--dark .eyebrow { color: var(--accent-soft); }
+
+.scene--hero { min-height: 100vh; }
+.scene--end  { background: var(--bg-alt); min-height: 80vh; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 1rem;
+}
+.lead { font-size: 1.3em; color: var(--text-muted); max-width: 36ch; }
+
+/* ---------- Knoppen en hints ---------- */
+.button {
+  display: inline-block;
+  background: var(--accent);
+  color: #fff;
+  text-decoration: none;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+.button:hover { transform: translateY(-2px); opacity: 0.92; }
+
+.scroll-hint {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--text-muted);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+/* ---------- Route (sectie 'De reis') ---------- */
+.route {
+  list-style: none;
+  margin: 2.5rem 0 0;
+  padding: 0 0 0 2rem;
+  border-left: 3px solid var(--accent-soft);
+}
+.route__stop {
+  position: relative;
+  padding-bottom: 3rem;
+}
+.route__stop:last-child { padding-bottom: 0; }
+.route__dot {
+  position: absolute;
+  left: calc(-2rem - 10px);
+  top: 0.45rem;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 6px var(--bg-alt);
+}
+
+/* ---------- Kaarten en feiten ---------- */
+.cards { display: grid; gap: 1.2rem; margin-top: 2rem; }
+.card {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+.card p { margin: 0; color: var(--text-muted); }
+
+blockquote {
+  margin: 2rem 0;
+  padding-left: 1.5rem;
+  border-left: 3px solid var(--accent);
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  line-height: 1.35;
+}
+blockquote cite {
+  display: block;
+  margin-top: 0.8rem;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-style: normal;
+  opacity: 0.7;
+}
+
+.facts { list-style: none; padding: 0; margin: 2rem 0; display: grid; gap: 1.5rem; }
+.facts li { display: grid; gap: 0.2rem; }
+.facts strong { font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.6rem); color: var(--accent); }
+.facts span { color: var(--text-muted); }
+
+.footer {
+  padding: 2rem 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* ---------- Voortgangsbalk ---------- */
+.progress {
+  position: fixed;
+  top: 0; left: 0;
+  height: 4px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  z-index: 10;
+}
+
+/* ---------- Inschuif-animatie bij scrollen ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(var(--reveal-distance));
+  transition: opacity var(--reveal-duration) ease, transform var(--reveal-duration) ease;
+}
+.reveal.is-visible { opacity: 1; transform: none; }
+
+/* Gebruikers die minder beweging willen */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+
+/* ---------- Grotere schermen ---------- */
+@media (min-width: 800px) {
+  .cards { grid-template-columns: repeat(3, 1fr); }
+  .wrap--narrow .cards { margin-left: -4rem; margin-right: -4rem; }
+}

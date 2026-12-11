@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aanvraag kilometers vervoer</title>
+  <meta name="description" content="[Korte omschrijving voor Google en deelkaarten]">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+
+  <!-- Voortgangsbalk bovenin (kleur aanpassen in css/style.css) -->
+  <div class="progress" id="progress"></div>
+
+  <!--
+    HOE DIT BESTAND WERKT
+    - Elke <section class="scene"> is één scroll-moment met één boodschap.
+    - Voeg een sectie toe: kopieer een hele <section> en pas de tekst aan.
+    - Class "reveal" laat een element inschuiven bij scrollen. Haal hem weg als je dat niet wilt.
+    - Alles tussen [haakjes] is plaatshouder-tekst.
+  -->
+
+  <!-- 1. HERO: herkenning, het probleem in één zin -->
+  <section class="scene scene--hero" id="start">
+    <div class="wrap">
+      <p class="eyebrow reveal">[Naam of context, bv. Een familieverhaal]</p>
+      <h1 class="reveal">[Eén zin die het probleem benoemt, vanuit het perspectief van de lezer.]</h1>
+      <p class="lead reveal">[Korte ondersteunende zin: waar gaat deze pagina over en waarom lees je verder?]</p>
+      <a class="scroll-hint reveal" href="#situatie" aria-label="Scroll verder">Scroll verder ↓</a>
+    </div>
+  </section>
+
+  <!-- 2. SITUATIE: wie is het, wat is er aan de hand -->
+  <section class="scene" id="situatie">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">01 · De situatie</p>
+      <h2 class="reveal">[Kop: laat de situatie zien, niet het oordeel]</h2>
+      <p class="reveal">[Alinea: wie is hij, waar woont hij, wat doet hij graag, wat maakt het contact met zijn vrouw belangrijk?]</p>
+      <p class="reveal">[Alinea: wat is er gevraagd en wat is er besloten?]</p>
+    </div>
+  </section>
+
+  <!-- 3. DE REIS: visuele route, stap voor stap -->
+  <section class="scene scene--alt" id="reis">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">02 · De reis</p>
+      <h2 class="reveal">[Kop: bv. Van A naar B, stap voor stap]</h2>
+
+      <ol class="route">
+        <li class="route__stop reveal">
+          <span class="route__dot"></span>
+          <div>
+            <h3>[Start, bv. Zorginstelling Delfzijl]</h3>
+            <p>[Wat gebeurt hier? Hoe lang duurt het?]</p>
+          </div>
+        </li>
+        <li class="route__stop reveal">
+          <span class="route__dot"></span>
+          <div>
+            <h3>[Tussenstap, bv. Overstap Sauwerd]</h3>
+            <p>[Wat betekent deze stap in de praktijk?]</p>
+          </div>
+        </li>
+        <li class="route__stop reveal">
+          <span class="route__dot"></span>
+          <div>
+            <h3>[Aankomst, bv. Uithuizen]</h3>
+            <p>[Totale reistijd, aantal prikkels, begeleiding nodig?]</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4. HET PROBLEEM: waarom werkt de huidige oplossing niet -->
+  <section class="scene" id="probleem">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">03 · Waar het knelt</p>
+      <h2 class="reveal">[Kop: waarom de huidige oplossing in de praktijk niet werkt]</h2>
+
+      <div class="cards">
+        <article class="card reveal">
+          <h3>[Punt 1]</h3>
+          <p>[Uitleg, feitelijk en rustig.]</p>
+        </article>
+        <article class="card reveal">
+          <h3>[Punt 2]</h3>
+          <p>[Uitleg.]</p>
+        </article>
+        <article class="card reveal">
+          <h3>[Punt 3]</h3>
+          <p>[Uitleg.]</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. GEVOLGEN: wat betekent dit voor de persoon -->
+  <section class="scene scene--dark" id="gevolgen">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">04 · Wat het betekent</p>
+      <h2 class="reveal">[Kop: het gevolg voor hem en zijn omgeving]</h2>
+      <blockquote class="reveal">
+        [Eén sterke zin of citaat, bv. van een verzorger, arts of familielid.]
+        <cite>[Wie zegt dit]</cite>
+      </blockquote>
+      <p class="reveal">[Alinea: wat is het effect op welzijn, contact en gezondheid?]</p>
+    </div>
+  </section>
+
+  <!-- 6. BEWIJS: verklaringen en feiten -->
+  <section class="scene" id="bewijs">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">05 · Wat professionals zeggen</p>
+      <h2 class="reveal">[Kop: onderbouwing]</h2>
+
+      <ul class="facts">
+        <li class="reveal"><strong>[Cijfer of feit]</strong><span>[Toelichting]</span></li>
+        <li class="reveal"><strong>[Cijfer of feit]</strong><span>[Toelichting]</span></li>
+        <li class="reveal"><strong>[Cijfer of feit]</strong><span>[Toelichting]</span></li>
+      </ul>
+
+      <p class="reveal">[Verwijs naar verklaringen: ziekenhuis, zorginstelling, huisarts. Eventueel links naar documenten in de map /docs.]</p>
+    </div>
+  </section>
+
+  <!-- 7. HET VOORSTEL: wat vragen we, constructief -->
+  <section class="scene scene--alt" id="voorstel">
+    <div class="wrap wrap--narrow">
+      <p class="eyebrow reveal">06 · Ons voorstel</p>
+      <h2 class="reveal">[Kop: wat vragen we concreet?]</h2>
+      <p class="reveal">[Alinea: de gevraagde oplossing, bv. aantal kilometers, en waarom dit past bij het doel van de regeling.]</p>
+      <p class="reveal">[Alinea: bereidheid tot overleg en meedenken.]</p>
+    </div>
+  </section>
+
+  <!-- 8. AFSLUITING + CONTACT -->
+  <section class="scene scene--hero scene--end" id="contact">
+    <div class="wrap">
+      <h2 class="reveal">[Afsluitende zin die het begin herhaalt, maar nu met een uitweg.]</h2>
+      <p class="lead reveal">[Wil je meedenken of reageren? Laat het weten.]</p>
+      <a class="button reveal" href="mailto:[emailadres]">[Neem contact op]</a>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>[Naam / jaar] · [Eventueel: privacy- of contactnotitie]</p>
+  </footer>
+
+</body>
+</html>
