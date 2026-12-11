@@ -59,6 +59,7 @@ a { color: var(--accent); }
 }
 .wrap { width: 100%; max-width: var(--max-width); margin: 0 auto; }
 .wrap--narrow { max-width: var(--max-width-narrow); }
+.wrap--mid { max-width: 920px; }
 
 .scene--alt  { background: var(--bg-alt); }
 .scene--dark { background: var(--bg-dark); color: var(--text-on-dark); }
@@ -292,4 +293,14 @@ blockquote cite {
   .stop__name { font-size: 25px; }
   .leg-time { font-size: 21px; }
   .taxi-label { font-size: 23px; }
+}
+
+/* Vergelijking: compacte blokken, naast elkaar op grotere schermen */
+.cmp { padding: 1rem 1.1rem; }
+.cmp__line { margin-top: 0.6rem; }
+.cmp__total { font-size: 1.05rem; }
+.cmp__split { flex-wrap: wrap; gap: 0 0.8rem; font-size: 0.8rem; }
+@media (min-width: 800px) {
+  .compare { grid-template-columns: 1fr 1fr; align-items: stretch; }
+  .summary { grid-column: 1 / -1; }
 }
