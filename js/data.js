@@ -20,23 +20,23 @@ window.STORY = {
   // min / max: minuten. energy: hoeveel procent energie dit kost (voorbeeldwaarde!).
   // curve: hoe bol de lijn staat (0 = recht). side: aan welke kant het tijdlabel staat (1 of -1).
   legs: [
-    { mode: "walk",  from: 0, to: 1, min: 10, max: 15, energy: 10, curve: 0,
+    { mode: "walk",  from: 0, to: 1, min: 10, max: 15, energy: 8, curve: 0,
       title: "Met de rolstoel naar het station",
       text:  "Ongeveer een halve kilometer van Baltic State naar station Delfzijl West. Volgens Google Maps 10 tot 15 minuten." },
 
-    { mode: "train", from: 1, to: 2, min: 25, max: 25, energy: 10, curve: 0.12, stops: 5, side: -1,
+    { mode: "train", from: 1, to: 2, min: 25, max: 25, energy: 8, curve: 0.12, stops: 5, side: -1,
       title: "Trein naar Sauwerd",
       text:  "25 minuten in de trein, met 5 stops onderweg." },
 
-    { mode: "wait",  at: 2, min: 15, max: 15, energy: 15,
+    { mode: "wait",  at: 2, min: 15, max: 15, energy: 12,
       title: "Wachten op de overstap in Sauwerd",
       text:  "Ongeveer 15 minuten wachten op de aansluiting naar Uithuizen." },
 
-    { mode: "train", from: 2, to: 3, min: 25, max: 25, energy: 10, curve: -0.12, stops: 5, side: 1,
+    { mode: "train", from: 2, to: 3, min: 25, max: 25, energy: 8, curve: -0.12, stops: 5, side: 1,
       title: "Trein naar Uithuizen",
       text:  "Weer 25 minuten in de trein, met 5 stops onderweg." },
 
-    { mode: "walk",  from: 3, to: 4, min: 5, max: 5, energy: 5, curve: 0,
+    { mode: "walk",  from: 3, to: 4, min: 5, max: 5, energy: 4, curve: 0,
       title: "Het laatste stuk naar de woning van zijn vrouw",
       text:  "Vanaf station Uithuizen nog ongeveer 5 minuten naar de woning." }
   ],
@@ -44,14 +44,14 @@ window.STORY = {
   // Tekst als de reis klaar is
   arrival: {
     title: "Aangekomen",
-    text:  "Dit is één kant op. Terug moet hetzelfde nog een keer."
+    text:  "Dit is één kant op. Terug moet hetzelfde nog een keer. Hieronder zie je beide ritten samen."
   },
 
   // Het busje: rechtstreeks. LET OP: de minuten en energie zijn nu een schatting.
   taxi: {
     minutes: 25,
     estimate: true,           // zet op false zodra de tijd klopt
-    energy: 10,               // voorbeeldwaarde, zie opmerking bij energie
+    energy: 8,                // voorbeeldwaarde, zie opmerking bij energie
     title: "Met het busje",
     text:  "Rechtstreeks van deur tot deur, met iemand van de familie erbij."
   },

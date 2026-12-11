@@ -256,6 +256,27 @@ blockquote cite {
 .cmp .bar__fill--ov { background: var(--walk); }
 .cmp .bar__fill--taxi { background: var(--taxi); }
 .compare.is-visible .bar__fill { width: var(--w); }
+
+/* Gestapelde balken: heen en terug naast elkaar */
+.bar--stack { display: flex; gap: 3px; background: var(--map-line); }
+.seg { display: block; height: 100%; width: 0; transition: width 1.2s ease; }
+.seg--back { opacity: 0.55; }
+.seg--ov { background: var(--walk); }
+.seg--taxi { background: var(--taxi); }
+.seg--energy { background: #b5483a; }
+.compare.is-visible .seg { width: var(--w); }
+.cmp__split { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--text-muted); margin-top: 0.1rem; }
+.cmp__split b { color: var(--text); font-weight: 600; }
+.cmp__total { font-size: 1.15rem; margin-top: 0.1rem; }
+
+/* Samenvatting onder de vergelijking */
+.summary { background: var(--bg-dark); color: var(--text-on-dark); border-radius: var(--radius); padding: 1.4rem; }
+.summary__lead { margin: 0 0 1rem; color: var(--accent-soft); font-size: 0.95rem; }
+.summary__grid { display: grid; gap: 1.2rem; }
+.summary__grid strong { display: block; font-family: var(--font-heading); font-size: clamp(1.5rem, 4.5vw, 2rem); line-height: 1.15; }
+.summary__grid span { font-size: 0.9rem; opacity: 0.8; }
+.summary em, .cmp em { font-style: normal; opacity: 0.7; }
+@media (min-width: 800px) { .summary__grid { grid-template-columns: 1fr 1fr; } }
 .note { font-size: 0.85rem; color: var(--text-muted); margin-top: 1.2rem; }
 
 /* Grote schermen: kaart links, paneel rechts */

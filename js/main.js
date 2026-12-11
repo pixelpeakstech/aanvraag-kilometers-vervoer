@@ -198,32 +198,58 @@
     update();
   }
 
-  // ---------- 3. Vergelijking onder de kaart ----------
+  // ---------- 3. Overzicht na de kaart: heen en terug ----------
   var cmp = document.getElementById("compare");
   if (cmp) {
-    var ovMax = totalMax;
-    var scale = Math.max(ovMax, S.taxi.minutes);
-    var rows = [
-      { name: "Openbaar vervoer", time: totalLabel, w: ovMax / scale * 100,
-        energy: 100 - totalEnergy, tag: "" },
-      { name: "Busje", time: "ca. " + fmt(S.taxi.minutes), w: S.taxi.minutes / scale * 100,
-        energy: 100 - S.taxi.energy, tag: S.taxi.estimate ? "schatting" : "" }
+    var taxiT = S.taxi.minutes;
+    var scale = Math.max(totalMax, taxiT) * 2;
+    var modes = [
+      { cls: "ov", name: "Openbaar vervoer", way: totalLabel,
+        total: fmtRange(totalMin * 2, totalMax * 2), w: totalMax / scale * 100,
+        e: totalEnergy, tag: "" },
+      { cls: "taxi", name: "Busje", way: "ca. " + fmt(taxiT),
+        total: "ca. " + fmt(taxiT * 2), w: taxiT / scale * 100,
+        e: S.taxi.energy, tag: S.taxi.estimate ? "schatting" : "" }
     ];
-    rows.forEach(function (row, i) {
+    var energyTag = S.energyIsPlaceholder ? " <em>(indicatief)</em>" : "";
+
+    modes.forEach(function (m) {
       var d = document.createElement("div");
       d.className = "cmp";
       d.innerHTML =
-        '<div class="cmp__head"><h3>' + row.name + '</h3>' +
-        (row.tag ? '<span class="tag">' + row.tag + '</span>' : '') + '</div>' +
-        '<div class="cmp__line"><span class="cmp__label">Tijd (één kant op)</span>' +
-        '<div class="bar"><i class="bar__fill bar__fill--' + (i ? "taxi" : "ov") + '" style="--w:' + row.w + '%"></i></div>' +
-        '<strong>' + row.time + '</strong></div>' +
-        '<div class="cmp__line"><span class="cmp__label">Energie over na de reis' +
-        (S.energyIsPlaceholder ? ' <em>(indicatief)</em>' : '') + '</span>' +
-        '<div class="bar"><i class="bar__fill bar__fill--energy' + (row.energy < 40 ? " is-low" : "") +
-        '" style="--w:' + row.energy + '%"></i></div></div>';
+        '<div class="cmp__head"><h3>' + m.name + '</h3>' +
+        (m.tag ? '<span class="tag">' + m.tag + '</span>' : '') + '</div>' +
+
+        '<div class="cmp__line"><span class="cmp__label">Tijd, heen en terug</span>' +
+        '<div class="bar bar--stack">' +
+        '<i class="seg seg--' + m.cls + '" style="--w:' + m.w + '%"></i>' +
+        '<i class="seg seg--' + m.cls + ' seg--back" style="--w:' + m.w + '%"></i></div>' +
+        '<div class="cmp__split"><span>Heen <b>' + m.way + '</b></span><span>Terug <b>' + m.way + '</b></span></div>' +
+        '<strong class="cmp__total">' + m.total + '</strong></div>' +
+
+        '<div class="cmp__line"><span class="cmp__label">Energie verbruikt' + energyTag + '</span>' +
+        '<div class="bar bar--stack">' +
+        '<i class="seg seg--energy" style="--w:' + m.e + '%"></i>' +
+        '<i class="seg seg--energy seg--back" style="--w:' + m.e + '%"></i></div>' +
+        '<div class="cmp__split"><span>Heen <b>' + m.e + '%</b></span><span>Terug <b>' + m.e + '%</b></span></div>' +
+        '<strong class="cmp__total">' + (m.e * 2) + '% van zijn energie</strong></div>';
       cmp.appendChild(d);
     });
+
+    // Samenvatting: wat kost het extra?
+    var extraMin = totalMin * 2 - taxiT * 2, extraMax = totalMax * 2 - taxiT * 2;
+    var extraE = (totalEnergy - S.taxi.energy) * 2;
+    var sum = document.createElement("div");
+    sum.className = "summary";
+    sum.innerHTML =
+      '<p class="summary__lead">Samen, heen en terug, kost het openbaar vervoer extra:</p>' +
+      '<div class="summary__grid">' +
+      '<div><strong>+ ca. ' + fmt((extraMin + extraMax) / 2) + '</strong><span>reistijd' +
+      (S.taxi.estimate ? ' <em>(schatting)</em>' : '') + '</span></div>' +
+      '<div><strong>+ ' + extraE + '%</strong><span>van zijn energie' + energyTag + '</span></div>' +
+      '</div>';
+    cmp.appendChild(sum);
+
     if (S.energyIsPlaceholder) {
       var n = document.getElementById("energyNote");
       if (n) n.textContent = S.energyNote;
