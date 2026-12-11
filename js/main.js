@@ -12,7 +12,20 @@
     if (parent) parent.appendChild(e);
     return e;
   }
-  function range(l) { return l.min === l.max ? l.min + " min" : l.min + "–" + l.max + " min"; }
+  // Minuten netjes weergeven: vanaf 60 minuten als uren en minuten (bv. "1 uur 10 min")
+  function fmt(m) {
+    m = Math.round(m);
+    if (m < 60) return m + " min";
+    var h = Math.floor(m / 60), r = m % 60;
+    return h + " uur" + (r ? " " + r + " min" : "");
+  }
+  function fmtRange(a, b) {
+    if (a === b) return fmt(a);
+    var ha = Math.floor(a / 60), hb = Math.floor(b / 60);
+    if (a >= 60 && ha === hb && a % 60 !== 0) return ha + " uur " + (a % 60) + "–" + (b % 60) + " min";
+    return fmt(a) + " – " + fmt(b);
+  }
+  function range(l) { return fmtRange(l.min, l.max); }
 
   // ---------- 1. Reiskaart opbouwen ----------
   var map = document.getElementById("map");
@@ -26,7 +39,7 @@
     totalDur += l.dur;
     totalMin += l.min; totalMax += l.max; totalEnergy += l.energy;
   });
-  var totalLabel = totalMin === totalMax ? totalMin : totalMin + "–" + totalMax;
+  var totalLabel = fmtRange(totalMin, totalMax);
 
   if (map && sec) {
     svg("rect", { x: 0, y: 0, width: 600, height: 560, rx: 24, "class": "map__bg" }, map);
@@ -98,7 +111,7 @@
 
     // ---------- 2. Paneel ----------
     var clockEl = document.getElementById("clock");
-    var clockUnit = document.getElementById("clockUnit");
+    function setClock(str) { clockEl.innerHTML = str.replace(/(uur|min)/g, "<small>$1</small>"); }
     var titleEl = document.getElementById("legTitle");
     var textEl = document.getElementById("legText");
     var energyFill = document.getElementById("energyFill");
@@ -158,18 +171,15 @@
       // Klok, energie en tekst
       var remaining = 100 - cost, estimate = false;
       if (tp > 0) {
-        clockEl.textContent = S.taxi.minutes;
-        clockUnit.textContent = "min";
+        setClock(fmt(S.taxi.minutes));
         estimate = !!S.taxi.estimate;
         remaining = 100 - S.taxi.energy;
         setText("taxi", S.taxi.title, S.taxi.text);
       } else if (jp >= 1) {
-        clockEl.textContent = totalLabel;
-        clockUnit.textContent = "min";
+        setClock(totalLabel);
         setText("arrival", S.arrival.title, S.arrival.text);
       } else {
-        clockEl.textContent = Math.round(t);
-        clockUnit.textContent = "min";
+        setClock(fmt(t));
         setText("leg" + legs.indexOf(current), current.title, current.text);
       }
       energyFill.style.width = clamp(remaining, 0, 100) + "%";
@@ -194,9 +204,9 @@
     var ovMax = totalMax;
     var scale = Math.max(ovMax, S.taxi.minutes);
     var rows = [
-      { name: "Openbaar vervoer", time: totalLabel + " min", w: ovMax / scale * 100,
+      { name: "Openbaar vervoer", time: totalLabel, w: ovMax / scale * 100,
         energy: 100 - totalEnergy, tag: "" },
-      { name: "Busje", time: "ca. " + S.taxi.minutes + " min", w: S.taxi.minutes / scale * 100,
+      { name: "Busje", time: "ca. " + fmt(S.taxi.minutes), w: S.taxi.minutes / scale * 100,
         energy: 100 - S.taxi.energy, tag: S.taxi.estimate ? "schatting" : "" }
     ];
     rows.forEach(function (row, i) {
